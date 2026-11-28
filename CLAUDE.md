@@ -39,3 +39,11 @@
 - Yarım iş için öneri bırakma; neyde kalındığını `TODO.md`'ye not düş.
 - Repoya girmemesi gerekenleri (`.env`, anahtarlar, `TEST_ACCOUNTS.md`, build çıktıları, büyük arşivler) öneriye koyma; gerekiyorsa `.gitignore`'a ekle.
 - Hedef: gün sonunda commitlenmemiş değişiklik kalmaması. DevDash bekleyenleri ekranda ve Telegram'da gün sonu raporunda gösterir.
+
+## Görev takibi (DevDash)
+
+- Yapılacaklar `TODO.md` içinde. `##` başlıkları kolonlardır (ör. Devam Eden, Sıradaki, Backlog); maddeler `- [ ] metin`, devam edenler `- [~] metin`. Maddenin altındaki girintili satırlar notlarıdır.
+- **İşe başlarken**, koda dokunmadan önce: maddeyi notlarıyla birlikte `## Devam Eden` başlığının altına taşı ve işaretini `[~]` yap. Böyle bir kolon yoksa maddeyi yerinde bırakıp sadece işaretini `[~]` yap. Aynı anda yalnızca gerçekten üzerinde çalışılan maddeler `[~]` olsun.
+- **İş yarım kalırsa** (oturum biter, başka işe geçilir) maddeyi `[~]` bırak ve neyde kalındığını maddenin altına girintili bir not olarak ekle.
+- **Bitirdiğinde** maddeyi `TODO.md`'den sil ve `CHANGELOG.md`'de bugünün `## YYYY-MM-DD` başlığının altına `- metin` olarak ekle (başlık yoksa ilk `##` başlığının üstüne oluştur; dosyada `## [Unreleased]` varsa oraya ekle).
+- Çalışırken yeni bir iş fark edersen `TODO.md`'ye uygun kolona ekle. Var olan maddelerin metnini gerekmedikçe değiştirme.
