@@ -1,6 +1,6 @@
 import 'package:injectable/injectable.dart';
-import '../../source/app_storage.dart';
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:{{name.snakeCase()}}/core/source/app_storage.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 
@@ -9,11 +9,8 @@ abstract class AppModule {
   @Environment(Environment.dev)
   @Environment(Environment.prod)
   @preResolve
-  Future<AppStorage> get localDataSource async {
-    return SharedPreferences.getInstance().then((value) {
-      return AppStorage(value);
-    });
-  }
+  Future<AppStorage> get appStorage =>
+      AppStorage.create(const FlutterSecureStorage());
 
   @Environment(Environment.dev)
   @Environment(Environment.prod)

@@ -1,28 +1,33 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_image_compress/flutter_image_compress.dart';
 import 'package:image_picker/image_picker.dart';
-import '../util/loading_dialog.dart';
+import 'package:{{name.snakeCase()}}/core/util/loading_dialog.dart';
 
 extension BuildContextEx on BuildContext {
   Future<List<XFile>> pickImage(ImageSource source,
       {int? selectableItemCount, bool isSupportAlfa = false}) async {
     final imagePicker = ImagePicker();
+    final List<XFile> images;
 
     if (selectableItemCount != null && selectableItemCount > 1) {
-      return (await imagePicker.pickMultiImage())
-          .map((image) async => await _compressImage(image))
-          .whereType<XFile>()
+      // Not every platform enforces the limit.
+      images = (await imagePicker.pickMultiImage(limit: selectableItemCount))
+          .take(selectableItemCount)
           .toList();
+    } else {
+      final image = await imagePicker.pickImage(source: source);
+      images = [?image];
     }
+    if (images.isEmpty) return [];
 
-    final image = await imagePicker.pickImage(source: source);
-    if (image == null) return [];
-
-    final loading = LoadingDialog.show(this);
-    final compressedImage = await _compressImage(image);
-    loading.close();
-
-    return compressedImage != null ? [compressedImage] : [];
+    final loading = mounted ? LoadingDialog.show(this) : null;
+    try {
+      final compressed = await Future.wait(images.map(
+          (image) => _compressImage(image, isSupportAlfa: isSupportAlfa)));
+      return compressed.whereType<XFile>().toList();
+    } finally {
+      loading?.close();
+    }
   }
 }
 

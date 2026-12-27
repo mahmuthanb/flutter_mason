@@ -3,15 +3,16 @@ import 'package:flutter/material.dart';
 
 class LoadingDialog {
   bool _isShow = false;
-  late BuildContext _context;
+  // Kept instead of the context: the caller may be unmounted on close.
+  late NavigatorState _navigator;
   LoadingDialog._(BuildContext context) {
     if (!_isShow) {
-      _context = context;
+      _navigator = Navigator.of(context, rootNavigator: true);
       _isShow = true;
       showDialog(
           useRootNavigator: true,
           barrierDismissible: false,
-          context: _context,
+          context: context,
           builder: (_) => const PopScope(
                 canPop: false,
                 child: Dialog(
@@ -31,7 +32,7 @@ class LoadingDialog {
   void close() {
     if (_isShow) {
       _isShow = false;
-      Navigator.of(_context, rootNavigator: true).pop();
+      _navigator.pop();
     }
   }
 }

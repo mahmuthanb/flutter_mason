@@ -2,7 +2,8 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import '../../../core/res/colors.gen.dart';
+import 'package:{{name.snakeCase()}}/core/res/colors.gen.dart';
+import 'package:{{name.snakeCase()}}/core/res/l10n/l10n.dart';
 
 enum SirenType {
   force, //Forces user to update your app
@@ -48,7 +49,7 @@ class Siren {
     this.versionCodeUpdateAlertType = versionCodeUpdateAlertType;
   }
 
-  checkVersionName(
+  void checkVersionName(
       {required String minVersion,
       required String currentVersion,
       required DetectNewVersion onDetectNewVersion,
@@ -153,22 +154,22 @@ class ForceUpdatePage extends StatelessWidget {
                   child: Icon(Icons.rocket_launch_outlined,
                       color: AppColors.primarySwatch)),
             ),
-            const Padding(
-              padding: EdgeInsets.symmetric(vertical: 24),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 24),
               child: Column(
                 children: [
                   Text(
-                    "Güncelleme Mevcut",
+                    context.l10n.updateTitle,
                     textAlign: TextAlign.center,
                   ),
                   Text(
-                    "Uygulamanın yeni bir sürümü mevcut.",
+                    context.l10n.updateMessage,
                     textAlign: TextAlign.center,
                   ),
                 ],
               ),
             ),
-            ElevatedButton(onPressed: update, child: const Text("Güncelle")),
+            ElevatedButton(onPressed: update, child: Text(context.l10n.update)),
           ],
         ),
       ),

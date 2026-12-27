@@ -1,12 +1,12 @@
-import '../../../core/base/base_widget.dart';
-import 'home_vm.dart';
-import '../../../core/res/icons.dart';
-import '../../../core/res/l10n/l10n.dart';
-import '../../../application/router/app_router.routes.dart';
+{{#is_change_notifier}}import 'package:{{name.snakeCase()}}/core/base/base_widget.dart';
+import 'package:{{name.snakeCase()}}/application/feature/home/home_vm.dart';
+{{/is_change_notifier}}import 'package:{{name.snakeCase()}}/core/res/icons.dart';
+import 'package:{{name.snakeCase()}}/core/res/l10n/l10n.dart';
+import 'package:{{name.snakeCase()}}/application/router/app_router.dart';
 import 'package:flutter/material.dart';
-import 'package:route_map/route_map.dart';
+import 'package:go_router/go_router.dart';
 
-@RouteMap(name: "home")
+{{#is_change_notifier}}
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
   @override
@@ -14,6 +14,12 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends BaseState<HomeViewModel, HomePage> {
+{{/is_change_notifier}}
+{{^is_change_notifier}}
+class HomePage extends StatelessWidget {
+  const HomePage({super.key});
+
+{{/is_change_notifier}}
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -22,7 +28,7 @@ class _HomePageState extends BaseState<HomeViewModel, HomePage> {
       actions: [
         IconButton(
             onPressed: () {
-              SettingsRoute().push(context);
+              context.go(AppRoutes.homeSettings);
             },
             icon: const Icon(AppIcons.settings))
       ],

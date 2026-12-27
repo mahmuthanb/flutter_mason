@@ -2,7 +2,7 @@
 import 'dart:convert';
 
 import 'package:dio/dio.dart';
-import '../logger.dart';
+import 'package:{{name.snakeCase()}}/core/logger.dart';
 
 class LoggerInterceptor extends Interceptor {
   @override

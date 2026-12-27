@@ -1,7 +1,7 @@
 name: page
-description: Create StatefulWidget with BaseState and ViewModel
+description: A page with its view model.
 
-version: 0.1.0+1
+version: 0.2.0
 
 
 environment:

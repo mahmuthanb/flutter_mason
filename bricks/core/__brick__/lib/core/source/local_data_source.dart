@@ -1,14 +1,16 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
-import './app_storage.dart';
+import 'package:{{name.snakeCase()}}/core/source/app_storage.dart';
 import 'package:injectable/injectable.dart';
 
 abstract class LocalDataSource {
-  Locale get locale;
+  /// Null until a language is stored.
+  Locale? get locale;
   Future setLocale(Locale locale);
 
   ThemeMode get appearance;
   Future setAppearance(ThemeMode themeMode);
+
+  /// Removes every stored value, including the language and the theme.
   Future<void> clear();
 
   String? get email;
@@ -19,37 +21,38 @@ abstract class LocalDataSource {
 @Environment(Environment.dev)
 @Singleton(as: LocalDataSource)
 class LocalDataSourceImpl implements LocalDataSource {
-  final AppStorage _getStorage;
-  LocalDataSourceImpl(this._getStorage);
+  final AppStorage _appStorage;
+  LocalDataSourceImpl(this._appStorage);
 
   @override
-  Future<void> clear() async {
-    return;
-  }
+  Future<void> clear() => _appStorage.clear();
 
   @override
   ThemeMode get appearance =>
-      ThemeMode.values[_getStorage.read<int>("appearance") ?? 0];
+      ThemeMode.values[_appStorage.read<int>("appearance") ?? 0];
 
   @override
   Future setAppearance(ThemeMode themeMode) {
-    return _getStorage.write("appearance", themeMode.index);
+    return _appStorage.write("appearance", themeMode.index);
   }
 
   @override
-  String? get email => _getStorage.read("email");
+  String? get email => _appStorage.read("email");
 
   @override
   Future setEmail(String? email) {
-    return _getStorage.write("email", email);
+    return _appStorage.write("email", email);
   }
 
   @override
-  Locale get locale => Locale(_getStorage.read<String>("locale") ?? "en");
+  Locale? get locale {
+    final languageCode = _appStorage.read<String>("locale");
+    return languageCode == null ? null : Locale(languageCode);
+  }
 
   @override
   Future setLocale(Locale locale) {
-    return _getStorage.write("locale", locale);
+    return _appStorage.write("locale", locale.languageCode);
   }
 }
 
@@ -58,7 +61,9 @@ class LocalDataSourceImpl implements LocalDataSource {
 class TestLocalDataSourceImpl implements LocalDataSource {
   @override
   Future<void> clear() async {
-    return;
+    _email = null;
+    _locale = null;
+    _themeMode = ThemeMode.system;
   }
 
   String? _email;
@@ -71,9 +76,9 @@ class TestLocalDataSourceImpl implements LocalDataSource {
     return;
   }
 
-  Locale _locale = const Locale("en");
+  Locale? _locale;
   @override
-  Locale get locale => _locale;
+  Locale? get locale => _locale;
 
   @override
   Future setLocale(Locale locale) async {

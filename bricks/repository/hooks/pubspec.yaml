@@ -1,0 +1,8 @@
+name: repository_hooks
+publish_to: none
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  mason: ^0.1.0

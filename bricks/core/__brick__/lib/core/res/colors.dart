@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 
 extension ColorsEx on Color {
   MaterialColor toMaterial() {
-    return MaterialColor(value, _getSwatch(this));
+    return MaterialColor(toARGB32(), _getSwatch(this));
   }
 
   Map<int, Color> _getSwatch(Color color) {

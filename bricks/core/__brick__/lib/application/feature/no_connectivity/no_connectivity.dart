@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import '../../../core/res/colors.gen.dart';
-import '../../../core/res/icons.dart';
+import 'package:{{name.snakeCase()}}/core/res/colors.gen.dart';
+import 'package:{{name.snakeCase()}}/core/res/icons.dart';
+import 'package:{{name.snakeCase()}}/core/res/l10n/l10n.dart';
 
 class NoConnectivityPage extends StatelessWidget {
   const NoConnectivityPage({super.key});
@@ -8,28 +9,28 @@ class NoConnectivityPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white.withOpacity(0.9),
-      body: const Padding(
-        padding: EdgeInsets.all(24.0),
+      backgroundColor: Colors.white.withValues(alpha: 0.9),
+      body: Padding(
+        padding: const EdgeInsets.all(24.0),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Expanded(
+            const Expanded(
               child: FittedBox(
                   child: Icon(AppIcons.noConnectivity,
                       color: AppColors.primarySwatch)),
             ),
             Padding(
-              padding: EdgeInsets.symmetric(vertical: 24),
+              padding: const EdgeInsets.symmetric(vertical: 24),
               child: Column(
                 children: [
                   Text(
-                    "İnternet Bağlantısı Bulunamadı",
+                    context.l10n.noConnectionTitle,
                     textAlign: TextAlign.center,
                   ),
                   Text(
-                    "İnternet bağlantınızı kontrol edip tekrar deneyin.",
+                    context.l10n.noConnectionMessage,
                     textAlign: TextAlign.center,
                   ),
                 ],

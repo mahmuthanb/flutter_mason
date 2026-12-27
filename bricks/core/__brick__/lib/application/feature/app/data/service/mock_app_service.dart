@@ -1,4 +1,4 @@
-import 'app_service.dart';
+import 'package:{{name.snakeCase()}}/application/feature/app/data/service/app_service.dart';
 
 class MockAppService implements AppService {
   MockAppService();

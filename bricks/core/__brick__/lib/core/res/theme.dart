@@ -1,6 +1,7 @@
-import '../res/colors.gen.dart';
-import '../res/icons.dart';
+import 'package:{{name.snakeCase()}}/core/res/colors.gen.dart';
+import 'package:{{name.snakeCase()}}/core/res/icons.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class LightTheme extends AppTheme {
@@ -24,7 +25,7 @@ class AppTheme {
   ThemeData theme() {
     return ThemeData(
       colorScheme: colorScheme,
-      fontFamily: GoogleFonts.poppins(fontWeight: FontWeight.w500).fontFamily,
+      fontFamily: GoogleFonts.{{font.camelCase()}}(fontWeight: FontWeight.w500).fontFamily,
       dividerTheme: const DividerThemeData(space: 0),
       appBarTheme: AppBarTheme(
           centerTitle: false,

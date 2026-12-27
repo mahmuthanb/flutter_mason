@@ -1,8 +1,8 @@
 name: repository
-description: A new brick created with the Mason CLI.
+description: A repository interface with its implementation.
 
 
-version: 0.1.0+1
+version: 0.2.0
 
 
 environment:

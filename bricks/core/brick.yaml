@@ -1,5 +1,5 @@
 name: core
-description: A new brick created with the Mason CLI.
+description: A ready to run Flutter app with routing, DI, networking, theming and translations.
 
 # The following defines the brick repository url.
 # Uncomment and update the following line before publishing the brick.
@@ -8,7 +8,7 @@ description: A new brick created with the Mason CLI.
 # The following defines the version and build number for your brick.
 # A version number is three numbers separated by dots, like 1.2.34
 # followed by an optional build number (separated by a +).
-version: 0.1.0+1
+version: 0.2.0
 
 # The following defines the environment for the current brick.
 # It includes the version of mason that the brick requires.
@@ -31,3 +31,52 @@ vars:
     description: Project name
     default: Sample
     prompt: What is the name of the project?
+  org:
+    type: string
+    description: Organization, used as the bundle id prefix
+    default: com.example
+    prompt: What is your organization (bundle id prefix)?
+  description:
+    type: string
+    description: Project description
+    default: A new Flutter project.
+    prompt: How would you describe the project?
+  state_management:
+    type: enum
+    description: State management of the view models
+    default: change_notifier
+    prompt: Which state management should be used?
+    values:
+      - change_notifier
+      - riverpod
+      - bloc
+  platforms:
+    type: array
+    description: Platforms to create
+    defaults:
+      - android
+      - ios
+    prompt: Which platforms do you need?
+    values:
+      - android
+      - ios
+  languages:
+    type: array
+    description: App languages
+    defaults:
+      - en
+      - tr
+    prompt: Which languages do you need?
+    values:
+      - en
+      - tr
+  primary_color:
+    type: string
+    description: Primary color as hex
+    default: "#4B87B9"
+    prompt: What is the primary color?
+  font:
+    type: string
+    description: Font name on Google Fonts
+    default: Poppins
+    prompt: Which Google Fonts font should be used?

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import './base_view_model.dart';
-import '../di/locator.dart';
+import 'package:{{name.snakeCase()}}/core/base/base_view_model.dart';
+import 'package:{{name.snakeCase()}}/core/di/locator.dart';
 
 abstract class BaseState<T extends BaseViewModel, P extends StatefulWidget>
     extends State<P> {

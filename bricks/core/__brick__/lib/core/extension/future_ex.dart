@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
-import '../util/alert_message.dart';
+import 'package:{{name.snakeCase()}}/core/interceptor/error_interceptor.dart';
+import 'package:{{name.snakeCase()}}/core/res/l10n/l10n.dart';
+import 'package:{{name.snakeCase()}}/core/util/alert_message.dart';
+import 'package:{{name.snakeCase()}}/core/util/loading_dialog.dart';
 
 extension FutureExtension<T> on Future<T> {
   Future<T> setData(Function(T) function) async {
@@ -7,55 +10,31 @@ extension FutureExtension<T> on Future<T> {
     return this;
   }
 
-  Future<T> handleErrorWithSnackbar(BuildContext context) async {
+  /// Shows the error in a snackbar and completes with null when this fails.
+  Future<T?> handleErrorWithSnackbar(BuildContext context) async {
     try {
-      await this;
+      return await this;
     } catch (error) {
-      context.showSnackBar(
-        error.toString(),
-        status: AlertStatus.error,
-      );
+      if (context.mounted) {
+        context.showSnackBar(
+          error is BaseError
+              ? error.localized(context.l10n)
+              : error.toString(),
+          status: AlertStatus.error,
+        );
+      }
+      return null;
     }
-    return this;
   }
 
-  Future<T> showLoading(
-    BuildContext context,
-  ) async {
-    showDialog(
-        useRootNavigator: true,
-        barrierDismissible: false,
-        context: context,
-        builder: (_) => PopScope(
-              canPop: false,
-              child: Dialog(
-                backgroundColor: Colors.transparent,
-                elevation: 0,
-                child: Center(
-                    child: Container(
-                  decoration: const BoxDecoration(
-                      color: Colors.white, shape: BoxShape.circle),
-                  child: const Padding(
-                    padding: EdgeInsets.all(24.0),
-                    child: CircularProgressIndicator(),
-                  ),
-                )),
-              ),
-            ));
-
+  /// Shows a loading dialog until this completes. Errors are handled as in
+  /// [handleErrorWithSnackbar].
+  Future<T?> showLoading(BuildContext context) async {
+    final loading = LoadingDialog.show(context);
     try {
-      T result = await this;
-      return result;
-    } catch (error) {
-      context.showSnackBar(
-        error.toString(),
-        status: AlertStatus.error,
-      );
-      return this;
+      return await handleErrorWithSnackbar(context);
     } finally {
-      if (Navigator.of(context, rootNavigator: true).canPop()) {
-        Navigator.of(context, rootNavigator: true).pop();
-      }
+      loading.close();
     }
   }
 }

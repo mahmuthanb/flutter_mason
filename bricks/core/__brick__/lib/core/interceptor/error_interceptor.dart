@@ -1,164 +1,108 @@
 import 'dart:io';
 import 'package:dio/dio.dart';
+import 'package:{{name.snakeCase()}}/core/res/l10n/app_localizations.dart';
 
+/// Replaces dio errors with exceptions that have a translated message.
 class ErrorInterceptor extends Interceptor {
   @override
-  void onError(DioException err, ErrorInterceptorHandler handler) {
-    switch (err.type) {
-      case DioExceptionType.connectionTimeout:
-      case DioExceptionType.sendTimeout:
-      case DioExceptionType.badCertificate:
-        throw SSLCertificateException(err.requestOptions);
-      case DioExceptionType.connectionError:
-        throw ConnectionException(err.requestOptions);
-      case DioExceptionType.receiveTimeout:
-        throw DeadlineExceededException(err.requestOptions);
-      case DioExceptionType.badResponse:
-        switch (err.response?.statusCode) {
-          case 400:
-            throw BadRequestException(err.requestOptions);
-          case 401:
-            throw UnauthorizedException(err.requestOptions);
-          case 404:
-            throw NotFoundException(err.requestOptions);
-          case 409:
-            throw ConflictException(err.requestOptions);
-          case 500:
-            throw InternalServerErrorException(err.requestOptions);
-          case 504:
-            throw InternalServerErrorException(err.requestOptions);
-        }
-        break;
-      case DioExceptionType.cancel:
-        break;
-      case DioExceptionType.unknown:
-        switch (err.runtimeType) {
-          case SSLCertificateException _:
-            throw SSLCertificateException(err.requestOptions);
-          case SocketException _:
-            throw BaseError("Soket Hatası", err.requestOptions);
-          case FormatException _:
-            throw BaseError("Format Hatası", err.requestOptions);
-          case HandshakeException _:
-            throw BaseError("El Sıkışma Hatası", err.requestOptions);
-          case HttpException _:
-            throw BaseError("Http Hatası", err.requestOptions);
-          case TlsException _:
-            throw BaseError("Tls Hatası", err.requestOptions);
-          case ConnectionException _:
-            throw BaseError("Bağlantı Hatası", err.requestOptions);
-          case DeadlineExceededException _:
-            throw BaseError("Bağlantı Zaman Aşımı", err.requestOptions);
-          case CancelException _:
-            throw BaseError("İptal Hatası", err.requestOptions);
-          case NoInternetConnectionException _:
-            throw NoInternetConnectionException(err.requestOptions);
-          case DioException _:
-            throw BaseError("Dio Hatası", err.requestOptions);
-          default:
-            throw BaseError("Bilinmiyen bir hata", err.requestOptions);
-        }
-    }
+  void onError(DioException err, ErrorInterceptorHandler handler) =>
+      handler.next(_map(err));
 
-    return super.onError(err, handler);
-  }
+  DioException _map(DioException err) => switch (err.type) {
+        DioExceptionType.connectionTimeout ||
+        DioExceptionType.sendTimeout ||
+        DioExceptionType.receiveTimeout ||
+        DioExceptionType.transformTimeout =>
+          DeadlineExceededException(err),
+        DioExceptionType.badCertificate => SSLCertificateException(err),
+        DioExceptionType.connectionError => ConnectionException(err),
+        DioExceptionType.cancel => CancelException(err),
+        DioExceptionType.badResponse => switch (err.response?.statusCode) {
+            400 => BadRequestException(err),
+            401 => UnauthorizedException(err),
+            404 => NotFoundException(err),
+            409 => ConflictException(err),
+            500 || 504 => InternalServerErrorException(err),
+            final code => BaseError('HTTP status $code', (l) => l.errorUnknown, err),
+          },
+        DioExceptionType.unknown => switch (err.error) {
+            SocketException() => BaseError('Socket error', (l) => l.errorConnection, err),
+            FormatException() => BaseError('Format error', (l) => l.errorUnknown, err),
+            // HandshakeException is a TlsException, so it must come first.
+            HandshakeException() => BaseError('TLS handshake error', (l) => l.errorCertificate, err),
+            TlsException() => BaseError('TLS error', (l) => l.errorCertificate, err),
+            HttpException() => BaseError('HTTP error', (l) => l.errorConnection, err),
+            _ => BaseError('Unknown error', (l) => l.errorUnknown, err),
+          },
+      };
 }
 
-class ConnectionException extends DioException {
-  ConnectionException(RequestOptions r) : super(requestOptions: r);
-  @override
-  String toString() {
-    return 'Bağlantı hatası';
-  }
-}
-
+/// Keeps the details (response, type, cause) of the original [DioException].
 class BaseError extends DioException {
-  BaseError(this.text, RequestOptions r) : super(requestOptions: r);
+  BaseError(this.text, this.localized, DioException source)
+      : super(
+          requestOptions: source.requestOptions,
+          response: source.response,
+          type: source.type,
+          error: source.error,
+          stackTrace: source.stackTrace,
+          message: source.message,
+        );
+
+  /// For logs. Show [localized] to the user.
   final String text;
+  final String Function(AppLocalizations l10n) localized;
+
   @override
-  String toString() {
-    return text;
-  }
+  String toString() => text;
 }
 
-class BadRequestException extends DioException {
-  BadRequestException(RequestOptions r) : super(requestOptions: r);
-
-  @override
-  String toString() {
-    return 'Invalid request';
-  }
+class ConnectionException extends BaseError {
+  ConnectionException(DioException source)
+      : super('Connection error', (l) => l.errorConnection, source);
 }
 
-class InternalServerErrorException extends DioException {
-  InternalServerErrorException(RequestOptions r) : super(requestOptions: r);
-
-  @override
-  String toString() {
-    return 'Bilinmeyen bir hata oluştu, lütfen daha sonra tekrar deneyin.';
-  }
+class BadRequestException extends BaseError {
+  BadRequestException(DioException source)
+      : super('Invalid request', (l) => l.errorBadRequest, source);
 }
 
-class ConflictException extends DioException {
-  ConflictException(RequestOptions r) : super(requestOptions: r);
-
-  @override
-  String toString() {
-    return 'Conflict occurred';
-  }
+class InternalServerErrorException extends BaseError {
+  InternalServerErrorException(DioException source)
+      : super('Server error', (l) => l.errorUnknown, source);
 }
 
-class UnauthorizedException extends DioException {
-  UnauthorizedException(RequestOptions r) : super(requestOptions: r);
-
-  @override
-  String toString() {
-    return 'Access denied';
-  }
+class ConflictException extends BaseError {
+  ConflictException(DioException source)
+      : super('Conflict', (l) => l.errorConflict, source);
 }
 
-class NotFoundException extends DioException {
-  NotFoundException(RequestOptions r) : super(requestOptions: r);
-
-  @override
-  String toString() {
-    return 'The requested information could not be found';
-  }
+class UnauthorizedException extends BaseError {
+  UnauthorizedException(DioException source)
+      : super('Access denied', (l) => l.errorUnauthorized, source);
 }
 
-class NoInternetConnectionException extends DioException {
-  NoInternetConnectionException(RequestOptions r) : super(requestOptions: r);
-
-  @override
-  String toString() {
-    return 'İnternet bağlantısı bulunamadı, tekrar deneyin.';
-  }
+class NotFoundException extends BaseError {
+  NotFoundException(DioException source)
+      : super('Not found', (l) => l.errorNotFound, source);
 }
 
-class DeadlineExceededException extends DioException {
-  DeadlineExceededException(RequestOptions r) : super(requestOptions: r);
-
-  @override
-  String toString() {
-    return 'Bağlantı zaman aşımına uğradı.';
-  }
+class NoInternetConnectionException extends BaseError {
+  NoInternetConnectionException(DioException source)
+      : super('No internet connection', (l) => l.noConnectionMessage, source);
 }
 
-class CancelException extends DioException {
-  CancelException(RequestOptions r) : super(requestOptions: r);
-
-  @override
-  String toString() {
-    return 'Yetkisiz işlem.';
-  }
+class DeadlineExceededException extends BaseError {
+  DeadlineExceededException(DioException source)
+      : super('Connection timed out', (l) => l.errorTimeout, source);
 }
 
-class SSLCertificateException extends DioException {
-  SSLCertificateException(RequestOptions r)
-      : super(requestOptions: r, type: DioExceptionType.unknown);
+class CancelException extends BaseError {
+  CancelException(DioException source)
+      : super('Request cancelled', (l) => l.errorCancelled, source);
+}
 
-  @override
-  String toString() {
-    return 'Sertifika doğrulanamadı.';
-  }
+class SSLCertificateException extends BaseError {
+  SSLCertificateException(DioException source)
+      : super('Certificate could not be verified', (l) => l.errorCertificate, source);
 }

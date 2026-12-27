@@ -1,4 +1,4 @@
-import '../../../core/base/base_view_model.dart';
+import 'package:{{name.snakeCase()}}/core/base/base_view_model.dart';
 import 'package:injectable/injectable.dart';
 
 @injectable

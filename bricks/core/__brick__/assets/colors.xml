@@ -1,4 +1,4 @@
 <resources>
- <color name="primarySwatch">#FF4B87B9</color>
+ <color name="primarySwatch">#FF{{primary_color}}</color>
  <color name="grey">#FFF7F7F7</color>
 </resources>
