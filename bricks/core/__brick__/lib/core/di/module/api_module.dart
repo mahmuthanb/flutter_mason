@@ -1,12 +1,12 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/foundation.dart';
 import 'package:injectable/injectable.dart';
-import '../../interceptor/error_interceptor.dart';
-import '../../interceptor/log_interceptor.dart';
-import '../../../application/feature/app/data/service/app_service.dart';
-import '../../../application/feature/app/data/service/mock_app_service.dart';
-import '../../config/app_config.dart';
-import '../../di/locator.dart';
+import 'package:{{name.snakeCase()}}/core/interceptor/error_interceptor.dart';
+import 'package:{{name.snakeCase()}}/core/interceptor/log_interceptor.dart';
+import 'package:{{name.snakeCase()}}/application/feature/app/data/service/app_service.dart';
+import 'package:{{name.snakeCase()}}/application/feature/app/data/service/mock_app_service.dart';
+import 'package:{{name.snakeCase()}}/core/config/app_config.dart';
+import 'package:{{name.snakeCase()}}/core/di/locator.dart';
 
 @module
 abstract class ApiModule {
@@ -43,6 +43,7 @@ abstract class ApiModule {
   AppService get appService => AppService(injectRetrofitAPI);
 
   @Environment(Environment.dev)
+  @Environment(Environment.test)
   @lazySingleton
   AppService get appServiceMock => MockAppService();
 }

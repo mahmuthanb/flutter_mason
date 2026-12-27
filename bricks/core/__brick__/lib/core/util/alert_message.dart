@@ -1,8 +1,8 @@
 // Flutter imports:
 import 'package:flutter/material.dart';
-import '../res/icons.dart';
-import '../res/l10n/l10n.dart';
-import '../extension/context_ex.dart';
+import 'package:{{name.snakeCase()}}/core/res/icons.dart';
+import 'package:{{name.snakeCase()}}/core/res/l10n/l10n.dart';
+import 'package:{{name.snakeCase()}}/core/extension/context_ex.dart';
 
 extension BuildContextEx on BuildContext {
   void showSnackBar(String message,
@@ -192,8 +192,6 @@ IconData _getIcon(AlertStatus s) {
       return AppIcons.info;
     case AlertStatus.warning:
       return AppIcons.warning;
-    default:
-      return AppIcons.info;
   }
 }
 
@@ -207,8 +205,6 @@ Color _getColor(AlertStatus s) {
       return Colors.blue;
     case AlertStatus.warning:
       return Colors.yellow;
-    default:
-      return Colors.blue;
   }
 }
 

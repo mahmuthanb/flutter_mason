@@ -12,6 +12,7 @@ class AppConfigProdImpl implements AppConfig {
 }
 
 @Environment(Environment.dev)
+@Environment(Environment.test)
 @Singleton(as: AppConfig)
 class AppConfigDevImpl implements AppConfig {
   @override
