@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 {{#is_bloc}}import 'package:flutter_bloc/flutter_bloc.dart';
 {{/is_bloc}}{{#is_riverpod}}import 'package:flutter_riverpod/flutter_riverpod.dart';
 {{/is_riverpod}}{{#is_change_notifier}}import '{{{lib}}}/core/base/base_widget.dart';

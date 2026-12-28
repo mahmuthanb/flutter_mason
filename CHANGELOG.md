@@ -2,6 +2,10 @@
 
 Biten işler, tarihe göre (en yenisi üstte).
 
+## 2026-12-28
+
+- Flutter 3.50 uyumu: şablonlar package:flutter/material.dart yerine material_ui paketini kullanıyor (CI bu uyarıyla durmuştu)
+
 ## 2026-12-27
 
 - proje paketleri güncellendi (Dart SDK ^3.13.0, dio doğrudan bağımlılık oldu; build_runner 2.17'yi flutter_gen_runner engelliyor)

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:{{name.snakeCase()}}/core/base/base_view_model.dart';
 import 'package:{{name.snakeCase()}}/core/di/locator.dart';
 

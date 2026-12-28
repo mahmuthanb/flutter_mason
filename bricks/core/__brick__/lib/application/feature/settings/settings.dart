@@ -7,7 +7,7 @@ import 'package:{{name.snakeCase()}}/core/res/l10n/app_localizations.dart';
 import 'package:{{name.snakeCase()}}/core/res/l10n/l10n.dart';
 import 'package:{{name.snakeCase()}}/application/feature/app/app_vm.dart';
 import 'package:{{name.snakeCase()}}/application/feature/settings/settings_vm.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 {{#is_bloc}}import 'package:flutter_bloc/flutter_bloc.dart';
 {{/is_bloc}}{{#is_riverpod}}import 'package:flutter_riverpod/flutter_riverpod.dart';
 {{/is_riverpod}}import 'package:app_settings/app_settings.dart';

@@ -1,6 +1,6 @@
 import 'package:{{name.snakeCase()}}/core/res/colors.gen.dart';
 import 'package:{{name.snakeCase()}}/core/res/icons.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
 

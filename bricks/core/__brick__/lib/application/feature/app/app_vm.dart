@@ -5,7 +5,7 @@
 import 'package:{{name.snakeCase()}}/core/source/local_data_source.dart';
 import 'package:{{name.snakeCase()}}/core/siren/siren.dart';
 import 'package:{{name.snakeCase()}}/application/feature/app/data/repository/app_repository.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 {{#is_bloc}}import 'package:flutter_bloc/flutter_bloc.dart';
 {{/is_bloc}}{{#is_riverpod}}import 'package:flutter_riverpod/flutter_riverpod.dart';
 {{/is_riverpod}}{{^is_riverpod}}import 'package:injectable/injectable.dart';

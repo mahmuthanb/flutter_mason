@@ -1,10 +1,11 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:{{name.snakeCase()}}/application/feature/no_connectivity/no_connectivity.dart';
 import 'package:{{name.snakeCase()}}/core/extension/future_ex.dart';
 import 'package:{{name.snakeCase()}}/core/interceptor/error_interceptor.dart';
 import 'package:{{name.snakeCase()}}/core/res/l10n/app_localizations.dart';
+import 'package:{{name.snakeCase()}}/core/res/l10n/l10n.dart';
 import 'package:{{name.snakeCase()}}/core/siren/siren.dart';
 
 void main() {
@@ -12,7 +13,7 @@ void main() {
     final l10n = lookupAppLocalizations(locale);
     Widget app(Widget home) => MaterialApp(
           locale: locale,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           home: home,
         );
@@ -26,6 +27,14 @@ void main() {
       expect(find.text(l10n.updateTitle), findsOneWidget);
       expect(find.text(l10n.updateMessage), findsOneWidget);
       expect(find.text(l10n.update), findsOneWidget);
+    });
+
+    testWidgets('Material widgets are in $locale', (tester) async {
+      await tester.pumpWidget(app(const Scaffold()));
+      final context = tester.element(find.byType(Scaffold));
+      final expected = await GlobalMaterialLocalizations.delegate.load(locale);
+      expect(MaterialLocalizations.of(context).cancelButtonLabel,
+          expected.cancelButtonLabel);
     });
 
     testWidgets('network errors are shown in $locale', (tester) async {

@@ -8,7 +8,7 @@ import 'package:{{name.snakeCase()}}/application/feature/no_connectivity/no_conn
 import 'package:{{name.snakeCase()}}/application/feature/app/app_vm.dart';
 import 'package:{{name.snakeCase()}}/application/router/app_router.dart';
 import 'package:{{name.snakeCase()}}/core/siren/siren.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 {{#is_bloc}}import 'package:flutter_bloc/flutter_bloc.dart';
 {{/is_bloc}}{{#is_riverpod}}import 'package:flutter_riverpod/flutter_riverpod.dart';
 {{/is_riverpod}}import 'package:url_launcher/url_launcher.dart';
@@ -58,7 +58,7 @@ class _AppView extends StatelessWidget {
         darkTheme: DarkTheme().theme(),
         themeMode: {{state}}.appearance,
         routerConfig: appRouter,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        localizationsDelegates: appLocalizationsDelegates,
         localeResolutionCallback: (locale, supportedLocales) {
           // Android: the language is chosen in the app (settings page).
           // Others: the system decides, we only store the result.

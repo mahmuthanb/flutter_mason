@@ -3,7 +3,7 @@ import 'package:{{name.snakeCase()}}/application/feature/home/home_vm.dart';
 {{/is_change_notifier}}import 'package:{{name.snakeCase()}}/core/res/icons.dart';
 import 'package:{{name.snakeCase()}}/core/res/l10n/l10n.dart';
 import 'package:{{name.snakeCase()}}/application/router/app_router.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
 {{#is_change_notifier}}

@@ -1,5 +1,5 @@
 // Flutter imports:
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class BaseViewModel extends ChangeNotifier {
   bool _isDispose = false;
